@@ -1,5 +1,3 @@
-# Building
-
 The `timing` package relies on the DUNE DAQ package currently known as `timing-board-software`, https://github.com/DUNE-DAQ/timing-board-software. At the moment this package is only available from source. Instructions on how to include this package in the build process are included below.
 
 1. Prepare your work area as per instructions given here: https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0.
