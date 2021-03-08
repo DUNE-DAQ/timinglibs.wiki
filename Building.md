@@ -1,7 +1,11 @@
 The `timinglibs` package relies on the DUNE DAQ package currently known as `timing`, https://github.com/DUNE-DAQ/timing. At the moment this package is only available from source. Instructions on how to include this package in the build process are included below.
 
 1. Prepare your work area as per instructions given here: https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.3.0.
-2. Uncomment the product directories, `/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev`, from the list `dune_products_dirs`, in your work area's `dbt-settings` file.
+2. Uncomment the product directories below from the list `dune_products_dirs`, in your work area's `dbt-settings` file.
+```
+/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev
+/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products
+```
 3. Add the following product to your `dune_externals` list in your work area's `dbt-settings` file.
 ```
 "uhal v2_8_0 e19:prof"
