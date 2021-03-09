@@ -5,6 +5,6 @@ This repository holds the collection of timing DUNE DAQModules which together fo
 * TimingHardwareManager
 * TimingController
 
-Instructions for building the package can be found here: https://github.com/DUNE-DAQ/timing/wiki/Building
+Instructions for building the package can be found here: https://github.com/DUNE-DAQ/timinglibs/wiki/Building
 
-Instructions for running the package can be found here: https://github.com/DUNE-DAQ/timing/wiki/Running
+Instructions for running the package can be found here: https://github.com/DUNE-DAQ/timinglibs/wiki/Running
