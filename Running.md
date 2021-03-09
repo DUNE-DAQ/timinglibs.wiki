@@ -6,7 +6,7 @@
 ```
 python -m timinglibs.timing_app_confgen.py
 ```
-This will generate the configuration file `timing_app.json` in the directory in which the command is ran. There are a number of configuration parameters that can passed via options to the command above. These are described here: .
+This will generate the configuration file `timing_app.json` in the same directory as the one in which the command was executed. There are a number of configuration parameters that can passed via options to the command above. These are described here: .
 6. Start an instance of the DUNE DAQ application, with a `restcmd` interface listening on the localhost port 12345, by executing the command
 ```
 daq_application --name timing_app --commandFacility rest://localhost:12345
