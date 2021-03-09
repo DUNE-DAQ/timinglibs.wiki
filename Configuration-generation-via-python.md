@@ -1,0 +1,1 @@
+Description of the `timinglibs/python/timinglibs/timing_app_confgen.py` script.
