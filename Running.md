@@ -7,15 +7,16 @@
 python -m timinglibs.timing_app_confgen.py
 ```
 This will generate the configuration file `timing_app.json` in the same directory as the one in which the command was executed. There are a number of configuration parameters that can passed via options to the command above. These are described here: .
+
 6. Start an instance of the DUNE DAQ application, with a `restcmd` interface listening on the localhost port 12345, by executing the command
 ```
 daq_application --name timing_app --commandFacility rest://localhost:12345
 ```
 7. Start another session on the machine on which the DUNE DAQ application is running, and prepare your running environment (same commands as above).
 ```
-8. To start the transmit end of the `restcmd` interface, execute the command
+8. To start the command transmit end of the `restcmd` interface, execute the command
 ```
-python ./send-restcmd.py --interactive --file ./sourcecode/timing/schema/timing_job.json
+send-recv-restcmd.py --interactive --file timing_app.json
 ```
 At this point you should see the list of available commands, e.g. `init`, `start`, `conf`, `master_io_reset`.
 
