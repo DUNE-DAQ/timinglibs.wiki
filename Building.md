@@ -10,8 +10,12 @@ The `timinglibs` package relies on the DUNE DAQ package currently known as `timi
 ```
 "uhal v2_8_0 e19:prof"
 ```
-4. Clone this repository into the `sourcecode` directory of your work area.
-5. Clone the branch, `feature/migration_to_dunedaq_package`, of https://github.com/DUNE-DAQ/timing, in your work area's `sourcecode` directory.
-6. Append the `timing` and `timinglibs` package names to the variable `build_order` defined in `sourcecode/dbt-build-order.cmake`. Ensure `timing` precedes `timinglibs`.
-7. Run the command `dbt-setup-build-environment` to set up your build environment.
-8. To build the two packages, run the command, `dbt-build.sh --install`.
+4. Navigate into the `sourcecode` directory of your work area, and run the following commands.
+```
+git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop
+git clone https://github.com/DUNE-DAQ/timing.git -b v5.3.0
+git clone https://github.com/DUNE-DAQ/timinglibs.git -b v1.0.0
+```
+5. Append the `timing` and `timinglibs` package names to the variable `build_order` defined in `sourcecode/dbt-build-order.cmake`. Ensure `timing` precedes `timinglibs`.
+6. Run the command `dbt-setup-build-environment` to set up your build environment.
+7. To build the two packages, run the command, `dbt-build.sh --install`.
