@@ -1,27 +1,36 @@
-1. If not already sourced, source `daq-buildtools/dbt-setup-env.sh`.
-2. Navigate into your work area, and configure the DUNE DAQ run environment by running the command `dbt-setup-runtime-environment`.
-3. The environment variable, `TIMING_SHARE`, is used by `timing` core library to locate PLL configuration files. It also used by the default `uhal` connections file, `install/timing/share/config/etc/connections.xml` to find the relevant IPBus address maps. `TIMING_SHARE` is also used to construct the connections file path specified in `timinglibs/python/timinglibs/timing_app_confgen.py`. To set `TIMING_SHARE` to its default location, run the command.
-```
-export TIMING_SHARE="${DBT_INSTALL_DIR}/timing/share"
-```
-4. To send commands to the DUNE DAQ application, you will need a configuration file describing what commands are available to send. `timinglibs/python/timinglibs/timing_app_confgen.py` is a python script which generates such a configuration file. To generate a configuration file which is suitable for running the timing DAQ modules at ProtoDUNE, execute the following command
+## Environment preparation
+0. Prepare your work area as per instructions given here: https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.4.0.
+
+`If running timing DUNDE DAQ modules built from source, ignore the step above. If running the pre-built timing packages on CVMFS, you need this step.`
+
+1. Navigate into your work area, and configure the DUNE DAQ run environment by running the command `dbt-setup-runtime-environment`.
+2. To send commands to the timing modules, you will need a configuration file describing what commands are available to send. To generate a configuration file which is suitable for running the timing DAQ modules at ProtoDUNE, execute the following command
 ```
 python -m timinglibs.timing_app_confgen
 ```
 This will generate the configuration file `timing_app.json` in the same directory as the one in which the command was executed. There are a number of configuration parameters that can passed via options to the command above. These are described here: https://github.com/DUNE-DAQ/timinglibs/wiki/Configuration-generation-via-python.
 
-5. Start an instance of the DUNE DAQ application, with a `restcmd` interface listening on the localhost port 12345, by executing the command
+## Running with a restcmd interface
+1. Start an instance of the DUNE DAQ application, with a `restcmd` interface listening on the localhost port 12345, by executing the command
 ```
 daq_application --name timing_app --commandFacility rest://localhost:12345
 ```
-6. Start another session on the machine on which the DUNE DAQ application is running, and prepare your running environment (same commands as above).
-7. To start the command transmit end of the `restcmd` interface, execute the command
+2. Start another session on the machine on which the DUNE DAQ application is running, and prepare your running environment (same command as step 1 in the previous section).
+3. To start the command transmit end of the `restcmd` interface, execute the command
 ```
 send-recv-restcmd.py --interactive --file timing_app.json
 ```
 At this point you should see the list of available commands, e.g. `init`, `start`, `conf`, `master_io_reset`.
 
-8. To send a command, type the command you wish to send and press return. The sequence of commands to configure the timing DAQModules, and the reset the master hardware (TLU) is itemised below.
+## Running with a local stdin interface
+1. Start an instance of the DUNE DAQ application, with the configuration file passed in directly, by executing the command
+```
+daq_application --name timing_app -c stdin://timing_app.json
+```
+2. You should now be able to issue commands by typing them in.
+
+## Commands
+To initialise the timing master, and start partition 0, execute the following commands.
 ```
 init
 conf
