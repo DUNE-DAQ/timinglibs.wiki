@@ -24,7 +24,7 @@ start <run_number>
 
 `N.B.` `<run_number>` is your choice of run number.
 
-If all the commands executed correctly, the `HSIReadout` DUNE DAQ module should now be ready to readout `HSIEvents` from the `HSI` hardware.
+If all the commands executed correctly, the `HSIReadout` DUNE DAQ module should now be ready to read out `HSIEvents` from the `HSI` hardware.
 
 `N.B.` If your `HSI` hardware is completely offline or unconfigured, you'll see errors from `HSIReadout`.
 
