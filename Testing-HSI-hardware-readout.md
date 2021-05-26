@@ -38,7 +38,7 @@ In order to control and configure the `HSI` hardware, you'll need to configure t
 
 `N.B.` In the configuration at NP04 at the moment, the `timing master` and the `HSI` endpoint are physically located in the same hardware device.
 
-`N.B.` The above values of the `HSI` parameters `--hsi-re-mask` and `--hsi-source` put the `HSI` hardware endpoint into `emulation` mode, where HSIEvents are generated at a uniform rate.
+`N.B.` The above values of the `HSI` parameters `--hsi-re-mask` and `--hsi-source` put the `HSI` hardware endpoint into `emulation` mode, where HSIEvents are generated at a uniform rate. The emulation rate is 62.5e6/(64<<9) Hz.
 
 2. Start a `daq_application` with the generated configuration using the command:
 
