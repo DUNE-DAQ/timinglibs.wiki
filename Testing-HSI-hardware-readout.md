@@ -7,7 +7,7 @@ In order to test the reading of `HSIEvents` from real `HSI` hardware, two differ
 
 `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost -d ./frames.bin -o . -s 100 --host-hsi np04-srv-012 --hsi-device-name BOREAS_TLU --ttcm-s1 64 mdapp_hsi_hw`.
 
-`N.B.` The best machine to run the `HSI` readout app is `np04-srv-12`.
+`N.B.` The `HSI` readout app needs to run on `np04-srv-12`.
 
 3. Launch `nanorc` with the newly generated configuration.
 
