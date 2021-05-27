@@ -2,7 +2,7 @@ In order to test the reading of `HSIEvents` from real `HSI` hardware, two differ
 
 ## Readout
 
-1. Set up a `minidaqapp` environment as per these [instructions](https://github.com/DUNE-DAQ/minidaqapp/wiki/Instructions-for-setting-up-a-v2.6.0-development-environment). Follow steps 1-6, using the branch `feature/hsi_hw_readout` for `minidaqapp`. 
+1. Set up a `minidaqapp` environment as per these [instructions](https://github.com/DUNE-DAQ/minidaqapp/wiki/Instructions-for-setting-up-a-v2.6.0-development-environment). Follow steps 1-6, using the branch `feature/hsi_hw_readout` for `minidaqapp`.  [Note from Kurt on 26-May at 21:05 Chicago time: I believe that we also need to use commit hash `ae5e2623` in the _readout_ repo and tag `v1.0.2` in the _trigger_ repo.]
 2. Run the command below to generate a configuration aimed at reading the HSI hardware present at NP04. 
 
 `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost -d ./frames.bin -o . -s 100 --host-hsi np04-srv-012 --hsi-device-name BOREAS_TLU --ttcm-s1 64 mdapp_hsi_hw`.
