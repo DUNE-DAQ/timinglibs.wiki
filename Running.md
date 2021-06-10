@@ -1,14 +1,14 @@
 ## Environment preparation
-0. Prepare your work area as per instructions given here: https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.4.0.
+0. Prepare your work area as per instructions given here: https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools.
 
 `If running timing DUNDE DAQ modules built from source, ignore the step above. If running the pre-built timing packages on CVMFS, you need this step.`
 
-1. Navigate into your work area, and configure the DUNE DAQ run environment by running the command `dbt-setup-runtime-environment`.
+1. Navigate into your work area, and configure the DUNE DAQ environment by running the command `dbt-workarea-env`.
 2. To send commands to the timing modules, you will need a configuration file describing what commands are available to send. To generate a configuration file which is suitable for running the timing DAQ modules at ProtoDUNE, execute the following command
 ```
 python -m timinglibs.timing_app_confgen
 ```
-This will generate the configuration file `timing_app.json` in the same directory as the one in which the command was executed. There are a number of configuration parameters that can passed via options to the command above. These are described here: https://github.com/DUNE-DAQ/timinglibs/wiki/Configuration-generation-via-python.
+This will generate the configuration file `timing_app.json` in the same directory as the one in which the command was executed. There are a number of configuration parameters that can passed via options to the command above. These are described here: https://dune-daq-sw.readthedocs.io/en/latest/packages/timinglibs/#python-configuration-generation.
 
 ## Running with a restcmd interface
 1. Start an instance of the DUNE DAQ application, with a `restcmd` interface listening on the localhost port 12345, by executing the command
