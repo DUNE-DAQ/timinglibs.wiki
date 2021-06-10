@@ -3,7 +3,7 @@
 
 `If running timing DUNDE DAQ modules built from source, ignore the step above. If running the pre-built timing packages on CVMFS, you need this step.`
 
-1. Navigate into your work area, and configure the DUNE DAQ environment by running the command `dbt-workarea-env`.
+1. Navigate into your work area, and configure the DUNE DAQ environment by running the commands `. dbt-env.sh` and `dbt-workarea-env`.
 2. To send commands to the timing modules, you will need a configuration file describing what commands are available to send. To generate a configuration file which is suitable for running the timing DAQ modules at ProtoDUNE, execute the following command
 ```
 python -m timinglibs.timing_app_confgen
