@@ -27,7 +27,7 @@ i. replace the line, `"uhal v2_8_0 e19:prof"` with `"uhal v2_8_1 e19:prof"`.
 
 ii. Add `/cvmfs/dunedaq.opensciencegrid.org/products` to your `dune_products_dirs` list
 
-2. Checkout the following feature branches on the two repositories below:
+2. Checkout the following branches on the repositories below:
 
 ```
 minidaqapp - feature/timing_rc_integration
