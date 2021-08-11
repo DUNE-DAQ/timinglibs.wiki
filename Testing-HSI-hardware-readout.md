@@ -1,17 +1,61 @@
-In order to test the reading of `HSIEvents` from real `HSI` hardware, two different software entities are needed: `control` and `readout`.  The instructions below describe to how to set up and run them.
+The readout of `HSI` hardware is possible via the configuration generator, `minidaqapp.nanorc.mdapp_multiru_gen`. The readout of `HSI` hardware is enabled via the flag, `--use-hsi-hw`. If this flag is used the following options need to be set correctly.
 
-## Readout
+* --hsi-device-name, Real HSI hardware only: device name of HSI hw
+* --hsi-readout-perio, Real HSI hardware only: Period between HSI hardware polling [us]
+* --ttcm-s1, Timing trigger candidate maker accepted HSI signal ID 1
+* --ttcm-s2, Timing trigger candidate maker accepted HSI signal ID 2
 
-1. Set up a `v2.6.0` environment as per these [instructions](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools).
-2. Run the command below to generate a configuration aimed at reading the HSI hardware present at NP04. 
+`minidaqapp.nanorc.mdapp_multiru_gen` also supports configuring the `HSI` device. This is enabled via the flag, `--control-timing-hw`. If this flag is used the following parameters along with ones above need to be configured correctly.
 
-`python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost -d ./frames.bin -o . -s 100 --host-hsi np04-srv-012 --hsi-device-name BOREAS_TLU --ttcm-s1 64 --use-hsi-hw mdapp_hsi_hw`.
+* --hsi-endpoint-address, Timing address of HSI endpoint
+* --hsi-endpoint-partition, Timing partition of HSI endpoint
+* --hsi-re-mask, Rising-edge trigger mask
+* --hsi-fe-mask, Falling-edge trigger mask
+* --hsi-inv-mask, Invert-edge mask
+* --hsi-source, HSI signal source; 0 - hardware, 1 - emulation (trigger timestamp bits)
 
-`N.B.` The `HSI` readout app needs to run on `np04-srv-12`.
+
+`N.B.` The configuration performed by `minidaqapp.nanorc.mdapp_multiru_gen` only configures the `HSI` layer of firmware. The `IO` hardware layer configuration cannot currently be performed by `minidaqapp.nanorc.mdapp_multiru_gen`. This is expected to change in the future.
+
+To use the version `minidaqapp.nanorc.mdapp_multiru_gen` which contains the above capability, set up a software area as described in the section `Setup`. Section `Reading HSI hardware` describes the procedure for generating a configuration allowing the reading out of `HSI` hardware. Section `Reading and configuring HSI hardware` describes the method for creating a configuration allowing the configuring and readout of `HSI` hardware.
+
+## Setup
+1. Set up a `v2.8.0` development environment as per step 1 in these [instructions](https://github.com/DUNE-DAQ/minidaqapp/wiki/Instructions-for-setting-up-a-v2.8.0-development-environment).
+2. The `timing` package relies on `uhal` `v2.8.1`. In your `dbt-settings`, 
+
+i. replace the line, `"uhal v2_8_0 e19:prof"` with `"uhal v2_8_1 e19:prof"`.
+
+ii. Add `/cvmfs/dunedaq.opensciencegrid.org/products` to your `dune_products_dirs` list
+
+2. Checkout the following feature branches on the two repositories below:
+
+```
+minidaqapp - feature/timing_rc_integration
+nwqueueadapters - develop
+timing - develop
+timinglibs - feature/rc_integration
+```
+
+3. Run 
+```
+. dbt-env.sh
+dbt-workarea-env
+dbt-build.sh
+```
+
+4. Install `develop` of `nanorc`, https://github.com/DUNE-DAQ/nanorc.
+5. Download a copy of `frames.bin`.
+
+It is expected that some of these steps will simplify with the next nightly.
+
+## Reading HSI hardware
+If the `HSI` hardware is controlled independently, the following command will generate a configuration which only reads out the `HSI` hardware. The reading out of the hardware starts on the command `start`, and stops on `stop`.
+
+`python -m minidaqapp.nanorc.mdapp_multiru_gen --use-hsi-hw --host-hsi np04-srv-012 --hsi-device-name BOREAS_FMC_WR_CH --ttcm-s1 8192 mdapp_4proc`
 
 3. Launch `nanorc` with the newly generated configuration.
 
-`./nanorc/nanorc.py mdapp_hsi_hw`
+`nanorc mdapp_4proc`
 
 4. Start the various applications, including the `HSI` readout one, by issuing the commands below.
 
@@ -28,36 +72,36 @@ If all the commands executed correctly, the `HSIReadout` DUNE DAQ module should 
 
 `N.B.` If your `HSI` hardware is completely offline or unconfigured, you'll see errors from `HSIReadout`.
 
-## Control
-In order to control and configure the `HSI` hardware, you'll need to configure the `timing master` so that it starts producing a valid timing datastream. You'll also need to configure the `HSI` endpoint so that it locks onto the incoming timing datastream, and then enable the `HSI` functionality. The steps for these tasks are below.
+### `HSI` firmware layer configuration
 
-0. To run these steps, you can reuse DUNE DAQ environment set up in the previous section. However, the `timing app` needs to be run from `np04-srv-012`. 
-1. To generate a sample configuration for controlling the `timing master` and `HSI` at NP04, run the following command:
+To configure the `HSI` hardware using the `timing` python tools, use the software area created in `Setup` to issue the following commands (on the terminal).
 
-`python -m timinglibs.timing_app_confgen --master-device-name BOREAS_TLU --hsi-device-name BOREAS_TLU --hsi-re-mask 64 --hsi-source 1`.
+`pdtbutler hsi BOREAS_FMC_WR_CH enable reset`
 
-`N.B.` In the configuration at NP04 at the moment, the `timing master` and the `HSI` endpoint are physically located in the same hardware device.
+`pdtbutler hsi BOREAS_FMC_WR_CH configure --re-mask 8192 -s 1`
 
-`N.B.` The above values of the `HSI` parameters `--hsi-re-mask` and `--hsi-source` put the `HSI` hardware endpoint into `emulation` mode, where HSIEvents are generated at a uniform rate. The emulation rate is 62.5e6/(re_mask<<9) Hz.
+If all the commands executed successfully you will now be reading out (emulated) events from the HSI hardware
 
-2. Start a `daq_application` with the generated configuration using the command:
+`N.B.` The above values of the HSI parameters `--re-mask` and `-s` put the HSI firmware into emulation mode, where HSIEvents are generated at a uniform rate. The emulation rate is 62.5e6/(re_mask<<9) Hz.
 
-`daq_application --name timing_app -c stdin://timing_app.json`
+## Reading and configuring HSI hardware
+The following command will generate a configuration which configures and reads out the `HSI` hardware. The reading out of the hardware starts on the command `start`, and stops on `stop`. Configuration is done on `conf`.
 
-3. Issue the following commands to set up the application, along with the `timing master` and `HSI`.
+`python -m minidaqapp.nanorc.mdapp_multiru_gen --host-timing-hw np04-srv-012 --control-timing-hw --use-hsi-hw --hsi-device-name BOREAS_FMC_WR_CH --hsi-re-mask 8192 --hsi-source 1 --ttcm-s1 8192 mdapp_4proc`
+
+3. Launch `nanorc` with the newly generated configuration.
+
+`nanorc mdapp_4proc`
+
+4. Start the various applications, including the `HSI` readout one, by issuing the commands below.
 
 ```
+boot 
 init
 conf
-start
-master_io_reset
-master_set_timestamp
-partition_configure
-partition_enable
-hsi_reset
-hsi_endpoint_enable
-hsi_configure
-hsi_start
+start <run_number>
 ```
 
-If all the commands executed successfully you will now be reading out events from the HSI hardware
+`N.B.` `<run_number>` is your choice of run number.
+
+If all the commands executed successfully you will now be reading out (emulated) events from the HSI hardware.
