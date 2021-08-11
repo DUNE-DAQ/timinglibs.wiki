@@ -1,11 +1,11 @@
 The readout of `HSI` hardware is possible via the configuration generator, `minidaqapp.nanorc.mdapp_multiru_gen`. The readout of `HSI` hardware is enabled via the flag, `--use-hsi-hw`. If this flag is used the following options need to be set correctly.
 
 * --hsi-device-name, Real HSI hardware only: device name of HSI hw
-* --hsi-readout-perio, Real HSI hardware only: Period between HSI hardware polling [us]
+* --hsi-readout-period, Real HSI hardware only: Period between HSI hardware polling [us]
 * --ttcm-s1, Timing trigger candidate maker accepted HSI signal ID 1
 * --ttcm-s2, Timing trigger candidate maker accepted HSI signal ID 2
 
-`minidaqapp.nanorc.mdapp_multiru_gen` also supports configuring the `HSI` device. This is enabled via the flag, `--control-timing-hw`. If this flag is used the following parameters along with ones above need to be configured correctly.
+`minidaqapp.nanorc.mdapp_multiru_gen` also supports configuring the `HSI` device. This is enabled via the flag, `--control-timing-hw`. If this flag is used in combination with `--use-hsi-hw`, the following parameters along with ones above need to be configured correctly.
 
 * --hsi-endpoint-address, Timing address of HSI endpoint
 * --hsi-endpoint-partition, Timing partition of HSI endpoint
@@ -15,7 +15,7 @@ The readout of `HSI` hardware is possible via the configuration generator, `mini
 * --hsi-source, HSI signal source; 0 - hardware, 1 - emulation (trigger timestamp bits)
 
 
-`N.B.` The configuration performed by `minidaqapp.nanorc.mdapp_multiru_gen` only configures the `HSI` layer of firmware. The `IO` hardware layer configuration cannot currently be performed by `minidaqapp.nanorc.mdapp_multiru_gen`. This is expected to change in the future.
+`N.B.` The configuration performed by `minidaqapp.nanorc.mdapp_multiru_gen` only configures the `HSI` layer of firmware. The `IO` hardware layer configuration cannot currently be performed by `minidaqapp.nanorc.mdapp_multiru_gen`. This is expected to change in the future. For the rest of the instructions we assume the hardware layer of the `HSI` device is already configured.
 
 To use the version `minidaqapp.nanorc.mdapp_multiru_gen` which contains the above capability, set up a software area as described in the section `Setup`. Section `Reading HSI hardware` describes the procedure for generating a configuration allowing the reading out of `HSI` hardware. Section `Reading and configuring HSI hardware` describes the method for creating a configuration allowing the configuring and readout of `HSI` hardware.
 
@@ -46,7 +46,7 @@ dbt-build.sh
 4. Install `develop` of `nanorc`, https://github.com/DUNE-DAQ/nanorc.
 5. Download a copy of `frames.bin`.
 
-It is expected that some of these steps will simplify with the next nightly.
+`N.B.` It is expected that some of these steps will simplify with the next nightly.
 
 ## Reading HSI hardware
 If the `HSI` hardware is controlled independently, the following command will generate a configuration which only reads out the `HSI` hardware. The reading out of the hardware starts on the command `start`, and stops on `stop`.
