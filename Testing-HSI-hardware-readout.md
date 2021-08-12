@@ -39,8 +39,6 @@ dbt-build.sh
 4. Install `develop` of `nanorc`, https://github.com/DUNE-DAQ/nanorc.
 5. Download a copy of `frames.bin`.
 
-`N.B.` It is expected that some of these steps will simplify with the next nightly.
-
 ## Reading HSI hardware
 If the `HSI` hardware is controlled independently, the following command will generate a configuration which only reads out the `HSI` hardware. The reading out of the hardware starts on the command `start`, and stops on `stop`.
 
