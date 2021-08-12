@@ -20,19 +20,12 @@ The readout of `HSI` hardware is possible via the configuration generator, `mini
 To use the version `minidaqapp.nanorc.mdapp_multiru_gen` which contains the above capability, set up a software area as described in the section `Setup`. Section `Reading HSI hardware` describes the procedure for generating a configuration allowing the reading out of `HSI` hardware. Section `Reading and configuring HSI hardware` describes the method for creating a configuration allowing the configuring and readout of `HSI` hardware.
 
 ## Setup
-1. Set up a `v2.8.0` development environment as per step 1 in these [instructions](https://github.com/DUNE-DAQ/minidaqapp/wiki/Instructions-for-setting-up-a-v2.8.0-development-environment).
-2. The `timing` package relies on `uhal` `v2.8.1`. In your `dbt-settings`, 
-
-i. replace the line, `"uhal v2_8_0 e19:prof"` with `"uhal v2_8_1 e19:prof"`.
-
-ii. Add `/cvmfs/dunedaq.opensciencegrid.org/products` to your `dune_products_dirs` list
+1. Set up a `v2.8.0` development environment as per step 1 in these [instructions](https://github.com/DUNE-DAQ/minidaqapp/wiki/Instructions-for-setting-up-a-v2.8.0-development-environment). Use nightly build: `N21-08-12`.
 
 2. Checkout the following branches on the repositories below:
 
 ```
 minidaqapp - feature/timing_rc_integration
-nwqueueadapters - develop
-timing - develop
 timinglibs - feature/rc_integration
 ```
 
