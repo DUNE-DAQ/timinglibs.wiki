@@ -17,27 +17,12 @@ The readout of `HSI` hardware is possible via the configuration generator, `mini
 
 `N.B.` The configuration performed by `minidaqapp.nanorc.mdapp_multiru_gen` only configures the `HSI` layer of firmware. The `IO` hardware layer configuration cannot currently be performed by `minidaqapp.nanorc.mdapp_multiru_gen`. This is expected to change in the future. For the rest of the instructions we assume the hardware layer of the `HSI` device is already configured.
 
-To use the version `minidaqapp.nanorc.mdapp_multiru_gen` which contains the above capability, set up a software area as described in the section `Setup`. Section `Reading HSI hardware` describes the procedure for generating a configuration allowing the reading out of `HSI` hardware. Section `Reading and configuring HSI hardware` describes the method for creating a configuration allowing the configuring and readout of `HSI` hardware.
+Section `Reading HSI hardware` describes the procedure for generating a configuration allowing the reading out of `HSI` hardware. Section `Reading and configuring HSI hardware` describes the method for creating a configuration allowing the configuring and readout of `HSI` hardware.
 
 ## Setup
-1. Set up a `v2.8.0` development environment as per step 1 in these [instructions](https://github.com/DUNE-DAQ/minidaqapp/wiki/Instructions-for-setting-up-a-v2.8.0-development-environment). Use nightly build: `N21-08-12`.
+1. Set up a `v2.8.0` environment as per these [instructions](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/).
 
-2. Checkout the following branches on the repositories below:
-
-```
-minidaqapp - feature/timing_rc_integration
-timinglibs - feature/rc_integration
-```
-
-3. Run 
-```
-. dbt-env.sh
-dbt-workarea-env
-dbt-build.sh
-```
-
-4. Install `develop` of `nanorc`, https://github.com/DUNE-DAQ/nanorc.
-5. Download a copy of `frames.bin`.
+2. Download a copy of `frames.bin`.
 
 ## Reading HSI hardware
 If the `HSI` hardware is controlled independently, the following command will generate a configuration which only reads out the `HSI` hardware. The reading out of the hardware starts on the command `start`, and stops on `stop`.
