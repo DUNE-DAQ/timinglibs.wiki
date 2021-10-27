@@ -39,7 +39,7 @@ To configure the `HSI` hardware using the `timing` python tools, use a `v2.8.1` 
 
 `pdtbutler hsi PROD_MASTER_VDC start`
 
-`N.B.` The above values of the HSI parameters `--re-mask`, `--source`, `--rate` put the HSI firmware into emulation mode, where `HSIEvent`s are generated (Poisson) at the given rate [in Hz].
+`N.B.` The above values of the HSI parameters `--re-mask`, `--source`, `--rate` put the HSI firmware into emulation mode, where `HSIEvent`s are generated (Poisson) at the given rate [in Hz]. For more information, see: https://github.com/DUNE-DAQ/timinglibs/wiki/HSI-python-tool-commands.
 
 Assuming you started the DAQ app configured in `Reading only HSI hardware example`, you should now see `HSIEvent`s flowing.
 
