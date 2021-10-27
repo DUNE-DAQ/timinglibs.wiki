@@ -1,4 +1,4 @@
-The `timinglibs` package relies on the DUNE DAQ package currently known as `timing`, https://github.com/DUNE-DAQ/timing. The most recent released version of the package available on `CVMFS` is `v5.4.1`. If changes in the `timing` package source code are needed, instructions on how to include this package in the build process are included below.
+The `timinglibs` package relies on the DUNE DAQ package currently known as `timing`, https://github.com/DUNE-DAQ/timing. The most recent released version of the package is `v5.6.1`. If changes in the `timing` package source code are needed, instructions on how to include this package in the build process are included below.
 
 1. Prepare your work area as per instructions given here: https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools.
 2. Navigate into the `sourcecode` directory of your work area, and run the following commands.
