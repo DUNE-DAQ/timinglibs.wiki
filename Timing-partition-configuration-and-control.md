@@ -10,4 +10,4 @@
 * `--timing-partition-rate-control-enabled`, Timing partition rate control enabled
 * `--timing-partition-spill-gate-enabled`, Timing partition spill gate enabled
 
-`N.B.` If controlling `HSI` hardware, ensure that the global timing partition is up and in state `configured`. Also ensure that the parameters `--host-timing` and `--port-timing` match those of the global timing partition. See https://github.com/DUNE-DAQ/timinglibs/wiki/Global-timing-hardware-configuration-and-control.
+`N.B.` If controlling `HSI` hardware, ensure that the global timing partition is up and in state `configured`. Also ensure that the parameters `--host-timing` and `--port-timing` match `--host-thi` and `--port-thi` of the global timing partition. See https://github.com/DUNE-DAQ/timinglibs/wiki/Global-timing-hardware-configuration-and-control.
