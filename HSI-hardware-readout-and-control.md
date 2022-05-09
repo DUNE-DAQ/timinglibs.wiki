@@ -8,8 +8,8 @@ The configuration generator, `daqconf_multiru_gen` is able to produce a configur
 
 `daqconf_multiru_gen` also supports controlling the `HSI` device. This is enabled via the flag, `--control-hsi-hw`. If this flag is used in combination with `--use-hsi-hw`, the following parameters along with ones above need to be configured correctly.
 
-* `--host-global`, the host where the global timing hardware interface application is running
-* `--port-global`, the port of the connection to the global timing hardware interface application
+* `--host-timing`, the host where the global timing hardware interface application is running
+* `--port-timing`, the port of the connection to the global timing hardware interface application
 * `--hsi-endpoint-address`, Timing address of HSI endpoint
 * `--hsi-endpoint-partition`, Timing partition of HSI endpoint
 * `--hsi-re-mask`, Rising-edge trigger mask
@@ -49,6 +49,6 @@ Assuming you started the DAQ app configured in `Reading only HSI hardware exampl
 ## Reading and configuring HSI hardware
 The following command will generate a configuration which configures and reads out the `HSI` hardware. The reading out of the hardware starts on the command `start`, and stops on `stop`. Configuration is done on `conf`.
 
-`daqconf_multiru_gen --use-hsi-hw --control-hsi-hw --host-hsi np04-srv-030 --hsi-device-name PROD_MASTER_VDC_CH --hsi-source 1 --ttcm-s1 1 --hsi-re-mask 1 --host-global np04-srv-012`
+`daqconf_multiru_gen --use-hsi-hw --control-hsi-hw --host-hsi np04-srv-030 --hsi-device-name PROD_MASTER_VDC_CH --hsi-source 1 --ttcm-s1 1 --hsi-re-mask 1 --host-timing np04-srv-012`
 
 After `boot`, `init`, `conf`, `start`, you should `HSIEvent`s flowing.
